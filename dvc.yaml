@@ -1,0 +1,25 @@
+# dvc.yaml
+stages:
+  load_data:
+    cmd: python src/load_data.py data/PakistanHousePrice.csv params.yaml
+    deps:
+      - data/PakistanHousePrice.csv
+      - src/load_data.py
+      - params.yaml
+    outs:
+      - data/processed/X_train.csv
+      - data/processed/X_test.csv
+      - data/processed/y_train.csv
+      - data/processed/y_test.csv
+
+  train_model:
+    cmd: python src/train_model.py params.yaml
+    deps:
+      - data/processed/X_train.csv
+      - data/processed/y_train.csv
+      - src/train_model.py
+      - params.yaml
+    outs:
+      - models/model.pkl
+    metrics:
+      - metrics.json
