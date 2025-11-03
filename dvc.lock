@@ -1,0 +1,62 @@
+schema: '2.0'
+stages:
+  load_data:
+    cmd: python src/load_data.py data/zameen-updated.csv params.yaml
+    deps:
+    - path: data/zameen-updated.csv
+      hash: md5
+      md5: 862ce971c086da8903e8ecc7c8a52c92
+      size: 49522076
+    - path: params.yaml
+      hash: md5
+      md5: 973114305f02e4ee616f8e47ed3d5293
+      size: 160
+    - path: src/load_data.py
+      hash: md5
+      md5: 565c8e06e0038feca32ac98d43764867
+      size: 3097
+    outs:
+    - path: data/processed/X_test.csv
+      hash: md5
+      md5: 1ec8251782a171f511bac13da0beaaad
+      size: 1093392
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: 267498ae884edd103dfcc2d097de712d
+      size: 4372931
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: 12017c4493f12d4a42d674022b0210a2
+      size: 302505
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: dac33f75719a46848c896affa336031b
+      size: 1209770
+  train_model:
+    cmd: python src/train_model.py params.yaml
+    deps:
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: 267498ae884edd103dfcc2d097de712d
+      size: 4372931
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: dac33f75719a46848c896affa336031b
+      size: 1209770
+    - path: params.yaml
+      hash: md5
+      md5: 973114305f02e4ee616f8e47ed3d5293
+      size: 160
+    - path: src/train_model.py
+      hash: md5
+      md5: c4fb1132a39e92a232dd010b65a65287
+      size: 1426
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: a4689aca8ae0afc6880493b3bf025ea2
+      size: 27
+    - path: models/model.pkl
+      hash: md5
+      md5: 3d7c450ae2b353dedee2b83356941317
+      size: 10654129
