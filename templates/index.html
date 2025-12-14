@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <title>Pakistan House Price Prediction</title>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 600px;
+            margin-top: 50px;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .btn-predict {
+            background-color: #007bff;
+            border-color: #007bff;
+        }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+        <h1 class="text-center mb-4">House Price Prediction</h1>
+        <p class="text-center text-muted">Enter the details of the house to get a price estimate.</p>
+
+        <form action="/" method="post">
+            <div class="form-group">
+                <label for="bedrooms">Number of Bedrooms</label>
+                <input type="number" class="form-control" id="bedrooms" name="bedrooms" placeholder="e.g., 3" required>
+            </div>
+            <div class="form-group">
+                <label for="baths">Number of Bathrooms</label>
+                <input type="number" class="form-control" id="baths" name="baths" placeholder="e.g., 2" required>
+            </div>
+            <div class="form-group">
+                <label for="area">Area (in Marlas)</label>
+                <input type="number" step="0.1" class="form-control" id="area" name="area" placeholder="e.g., 10.5" required>
+            </div>
+            <div class="form-group">
+                <label for="city">City</label>
+                <select class="form-control" id="city" name="city" required>
+                    <!-- These options should match the cities your model was trained on -->
+                    <option value="Lahore">Lahore</option>
+                    <option value="Karachi">Karachi</option>
+                    <option value="Islamabad">Islamabad</option>
+                    <option value="Faisalabad">Faisalabad</option>
+                    <option value="Rawalpindi">Rawalpindi</option>
+                    <!-- Add other cities from your dataset here -->
+                </select>
+            </div>
+            <button type="submit" class="btn btn-predict btn-primary btn-block">Predict Price</button>
+        </form>
+
+        <!-- Div to display the prediction result -->
+        {% if prediction_text %}
+        <div class="alert alert-success text-center mt-4" role="alert">
+            <h2>{{ prediction_text }}</h2>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <!-- Optional JavaScript -->
+    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  </body>
+</html>

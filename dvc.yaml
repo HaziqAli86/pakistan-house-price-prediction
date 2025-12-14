@@ -1,9 +1,9 @@
 # dvc.yaml
 stages:
   load_data:
-    cmd: python src/load_data.py data/PakistanHousePrice.csv params.yaml
+    cmd: python src/load_data.py data/zameen-updated.csv params.yaml
     deps:
-      - data/PakistanHousePrice.csv
+      - data/zameen-updated.csv
       - src/load_data.py
       - params.yaml
     outs:
